@@ -11,14 +11,49 @@ const catTitles = {
 
 const isSmallKana = ch => 'ゃゅょぁぃぅぇぉャュョァィゥェォ'.includes(ch);
 
-export const exportPracticePDF = (isKata, curCat, curFont = 'klee') => {
-  const isKyo = curFont === 'kyokasho';
-  const font400 = new URL(isKyo ? './fonts/UDDigiKyokashoN-R.ttc' : './fonts/kleeone-400.woff2', window.location.href).href;
-  const font600 = new URL(isKyo ? './fonts/UDDigiKyokashoN-B.ttc' : './fonts/kleeone-600.woff2', window.location.href).href;
-  const fontFmt = isKyo ? 'truetype' : 'woff2';
+// 將本地字體預先轉為 Data URL，確保 about:blank 列印視窗 100% 載入字體不退回黑體
+const fontDataCache = new Map();
+const loadFontDataUrl = async (relPath, mime) => {
+  if (fontDataCache.has(relPath)) return fontDataCache.get(relPath);
+  try {
+    const res = await fetch(relPath);
+    if (!res.ok) return new URL(relPath, window.location.href).href;
+    const blob = await res.blob();
+    const typedBlob = new Blob([blob], { type: mime });
+    const dataUrl = await new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.readAsDataURL(typedBlob);
+    });
+    fontDataCache.set(relPath, dataUrl);
+    return dataUrl;
+  } catch (e) {
+    return new URL(relPath, window.location.href).href;
+  }
+};
 
+export const exportPracticePDF = async (isKata, curCat, curFont = 'klee') => {
   const cols = kanaData[curCat];
   if (!cols) return;
+
+  // 先同步開啟視窗（避免非同步 fetch 後被瀏覽器阻擋彈窗）
+  const win = window.open('', '_blank');
+  if (!win) {
+    alert('請允許瀏覽器開啟彈出視窗以產生 PDF 字帖 / Please allow pop-ups to generate the PDF.');
+    return;
+  }
+  win.document.write('<p style="font-family:sans-serif;padding:20px;">字帖產生中，正在載入字體... / Generating PDF...</p>');
+
+  const isKyo = curFont === 'kyokasho';
+  const path400 = isKyo ? './fonts/UDDigiKyokashoN-R.ttc' : './fonts/kleeone-400.woff2';
+  const path600 = isKyo ? './fonts/UDDigiKyokashoN-B.ttc' : './fonts/kleeone-600.woff2';
+  const fontFmt = isKyo ? 'truetype' : 'woff2';
+  const mime = isKyo ? 'font/collection' : 'font/woff2';
+
+  const [font400, font600] = await Promise.all([
+    loadFontDataUrl(path400, mime),
+    loadFontDataUrl(path600, mime)
+  ]);
 
   const items = [];
   cols.forEach(col => {
@@ -83,12 +118,6 @@ export const exportPracticePDF = (isKata, curCat, curFont = 'klee') => {
       </div>
     </div>
   `).join('');
-
-  const win = window.open('', '_blank');
-  if (!win) {
-    alert('請允許瀏覽器開啟彈出視窗以產生 PDF 字帖 / Please allow pop-ups to generate the PDF.');
-    return;
-  }
 
   win.document.open();
   win.document.write(`<!DOCTYPE html>
@@ -165,8 +194,8 @@ export const exportPracticePDF = (isKata, curCat, curFont = 'klee') => {
       document.fonts.ready,
       document.fonts.load('600 48pt "LocalFont"'),
       document.fonts.load('400 48pt "LocalFont"')
-    ]).then(() => setTimeout(triggerPrint, 250));
-    setTimeout(triggerPrint, 1200);
+    ]).then(() => setTimeout(triggerPrint, 200));
+    setTimeout(triggerPrint, 1000);
   </script>
 </body>
 </html>`);
