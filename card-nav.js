@@ -62,7 +62,7 @@ export const setupCardNavigation = ({ modal, card, getState, onNavigate, onClose
     if (!valid) return; valid = false;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 42) return;
-    if (Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 'right' : 'left');
-    else go(dy < 0 ? 'down' : 'up');
+    if (Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 'left' : 'right');
+    else go(dy < 0 ? 'up' : 'down');
   }, { passive: true });
 };
