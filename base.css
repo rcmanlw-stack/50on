@@ -1,0 +1,71 @@
+@font-face {
+  font-family: 'LocalKlee';
+  src: url('../fonts/kleeone-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'LocalKlee';
+  src: url('../fonts/kleeone-600.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+@font-face {
+  font-family: 'LocalKyokasho';
+  src: url('../fonts/UDDigiKyokashoN-R.ttc') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'LocalKyokasho';
+  src: url('../fonts/UDDigiKyokashoN-B.ttc') format('truetype');
+  font-weight: 600 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  --font-main: 'LocalKlee', cursive, sans-serif;
+  --bg-page: #f4f6f8; --text-main: #0f172a; --text-sub: #64748b;
+  --surface: #ffffff; --surface-alt: #f8fafc; --border-color: #e6e8eb;
+  --btn-border: #d0d5dd; --btn-text: #344054; --btn-shadow: #cbd5e1;
+  --btn-active-bg: #e2e8f0; --btn-active-border: #94a3b8;
+  --pdf-bg: #f0f9ff; --pdf-border: #7dd3fc; --pdf-text: #0369a1;
+  --grid-bg: #fffdf9; --grid-border: #94a3b8; --grid-dash: #cbd5e1;
+  --c-a: #e11d48; --c-i: #d97706; --c-u: #65a30d; --c-e: #0284c7; --c-o: #7c3aed; --c-n: #1e293b;
+}
+
+[data-font="kyokasho"] {
+  --font-main: 'LocalKyokasho', 'UD Digi Kyokasho N-R', 'UD Digi Kyokasho NK-R', sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a; --text-main: #f8fafc; --text-sub: #94a3b8;
+  --surface: #1e293b; --surface-alt: #273549; --border-color: #334155;
+  --btn-border: #475569; --btn-text: #e2e8f0; --btn-shadow: #020617;
+  --btn-active-bg: #334155; --btn-active-border: #64748b;
+  --pdf-bg: #0c4a6e; --pdf-border: #0284c7; --pdf-text: #bae6fd;
+  --grid-bg: #0f172a; --grid-border: #475569; --grid-dash: #334155;
+  --c-a: #fb7185; --c-i: #fbbf24; --c-u: #a3e635; --c-e: #38bdf8; --c-o: #c084fc; --c-n: #f1f5f9;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: var(--font-main); background: var(--bg-page); color: var(--text-main); display: flex; flex-direction: column; overflow: hidden; transition: background-color 0.25s, color 0.25s; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.hidden { display: none !important; }
+
+.header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 12vh; padding: 1.2vh 2vw; flex-shrink: 0; }
+.title-box { display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 1; }
+h1 { font-size: clamp(2.2rem, 8.5vh, 6.8rem); line-height: 1; margin: 0; letter-spacing: 0.08em; white-space: nowrap; text-align: center; }
+.sub-guide { font-size: clamp(0.72rem, 1.5vh, 0.95rem); color: var(--text-sub); letter-spacing: 0.03em; text-align: center; margin: 0; }
+
+/* 橫屏：左右皆為乾淨對稱的兩排分組 */
+.left-controls { position: absolute; left: 2vw; display: flex; flex-direction: column; align-items: flex-start; gap: 0.7vh; z-index: 2; }
+.left-controls .btn-group { justify-content: flex-start; }
+.controls { position: absolute; right: 2vw; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7vh; z-index: 2; }
+.btn-group { display: flex; gap: 0.5vw; flex-wrap: nowrap; justify-content: flex-end; }
+
+/* 漢堡按鈕與抽屜標題（橫屏隱藏） */
+.menu-btn, .drawer-head, .drawer-backdrop { display: none; }
+
+.m-btn { font-family: inherit; font-size: clamp(0.8rem, 1.85vh, 1.15rem); padding: 5px 12px; border-radius: 12px; border: 2px solid var(--btn-border); background: var(--surface); color: var(--btn-text); cursor: pointer; box-shadow: 0 3px 0 var(--btn-shadow), 0 5px 10px rgba(0,0,0,0.08); transform: translateY(-2px); transition: 0.15s; white-space: nowrap; user-select: none; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.m-btn small { font-size: 0.66em; opacity: 0.8; font-weight: normal; margin-top: 2px; }
+.m-btn.active { background: var(--btn-active-bg); color: var(--text-main); border-color: var(--btn-active-border); box-shadow: inset 0 2px 5px rgba(0,0,0,0.22); transform: translateY(2px); cursor: default; }
+.sub-btn { font-size: clamp(0.72rem, 1.7vh, 1.05rem); padding: 4px 10px; border-radius: 10px; }
+.pdf-btn { background: var(--pdf-bg); border-color: var(--pdf-border); color: var(--pdf-text); }
