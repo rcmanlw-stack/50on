@@ -1,4 +1,4 @@
-const CACHE_NAME = '50on-pwa-v27';
+const CACHE_NAME = '50on-pwa-v28';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,10 +16,10 @@ const CORE_ASSETS = [
   './app.js',
   './manifest.json',
   './icon.svg',
-  '../fonts/kleeone-400.woff2',
-  '../fonts/kleeone-600.woff2',
-  '../fonts/UDDigiKyokashoN-R.ttc',
-  '../fonts/UDDigiKyokashoN-B.ttc'
+  './fonts/kleeone-400.woff2',
+  './fonts/kleeone-600.woff2',
+  './fonts/UDDigiKyokashoN-R.ttc',
+  './fonts/UDDigiKyokashoN-B.ttc'
 ];
 
 self.addEventListener('install', e => {

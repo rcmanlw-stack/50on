@@ -13,8 +13,8 @@ const isSmallKana = ch => 'ゃゅょぁぃぅぇぉャュョァィゥェォ'.inc
 
 export const exportPracticePDF = (isKata, curCat, curFont = 'klee') => {
   const isKyo = curFont === 'kyokasho';
-  const font400 = new URL(isKyo ? '../fonts/UDDigiKyokashoN-R.ttc' : '../fonts/kleeone-400.woff2', window.location.href).href;
-  const font600 = new URL(isKyo ? '../fonts/UDDigiKyokashoN-B.ttc' : '../fonts/kleeone-600.woff2', window.location.href).href;
+  const font400 = new URL(isKyo ? './fonts/UDDigiKyokashoN-R.ttc' : './fonts/kleeone-400.woff2', window.location.href).href;
+  const font600 = new URL(isKyo ? './fonts/UDDigiKyokashoN-B.ttc' : './fonts/kleeone-600.woff2', window.location.href).href;
   const fontFmt = isKyo ? 'truetype' : 'woff2';
 
   const cols = kanaData[curCat];
